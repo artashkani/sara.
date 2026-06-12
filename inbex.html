@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART.ASHKANI | گالری آنلاین تابلوهای هنری</title>
+    <!-- Tailwind CSS برای طراحی مدرن -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- انیمیشن‌های آماده -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap');
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #0b0f19; color: #f3f4f6; }
+        
+        /* افکت‌های انیمیشن آیکون‌ها و کارت‌ها */
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            transform: translateY(-8px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* انیمیشن چرخش و پالس فوق‌العاده جذاب برای آیکون‌ها در حالت هاور */
+        .fancy-icon-btn:hover i {
+            animation: iconCustomAnim 0.6s ease-in-out infinite alternate;
+            color: #f472b6;
+        }
+        
+        @keyframes iconCustomAnim {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.3) rotate(15deg); filter: drop-shadow(0 0 8px #a78bfa); }
+        }
+
+        .blur-bg { backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- هدر سایت -->
+    <header class="sticky top-0 z-50 bg-[#0b0f19]/80 blur-bg border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 animate__animated animate__fadeInLeft">
+            ART.ASHKANI
+        </div>
+        <nav class="hidden md:flex gap-8 items-center">
+            <a href="#gallery" class="hover:text-purple-400 transition flex items-center gap-1.5 fancy-icon-btn"><i class="fas fa-images text-xs"></i> گالری تابلوها</a>
+            <a href="#about" class="hover:text-purple-400 transition flex items-center gap-1.5 fancy-icon-btn"><i class="fas fa-info-circle text-xs"></i> درباره ما</a>
+            <a href="#contact" class="hover:text-purple-400 transition flex items-center gap-1.5 fancy-icon-btn"><i class="fas fa-phone text-xs"></i> سفارش اختصاصی</a>
+        </nav>
+        <div class="flex gap-4">
+            <button onclick="toggleModal('loginModal')" class="fancy-icon-btn bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2 rounded-full font-medium hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-user-shield text-sm"></i> <span>ورود مدیریت</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- بخش معرفی (Hero Section) -->
+    <section class="relative py-20 px-6 text-center max-w-4xl mx-auto animate__animated animate__fadeIn">
+        <span class="text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 px-4 py-1.5 rounded-full border border-purple-500/20">نمایشگاه رسمی اشکانی</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">دنیای هنر و زیبایی</span>
+        </h1>
+        <p class="text-gray-400 mt-4 max-w-xl mx-auto text-sm md:text-base">هر تابلو داستانی منحصر به فرد دارد. آثار را تماشا کنید و قطعه هنری خود را برای دکوراسیون مدرن انتخاب کنید.</p>
+        
+        <!-- نوار جستجو و فیلتر -->
+        <div class="mt-10 bg-gray-900/50 p-4 rounded-2xl border border-gray-800 flex flex-col md:flex-row gap-4">
+            <div class="flex-1 relative">
+                <i class="fas fa-search absolute right-4 top-4 text-gray-500"></i>
+                <input type="text" id="searchInput" oninput="filterArtworks()" placeholder="جستجوی نام، سبک یا هنرمند..." class="w-full bg-gray-800/50 pr-12 pl-4 py-3 rounded-xl border border-gray-700 focus:outline-none focus:border-purple-500 transition text-sm text-white">
+            </div>
+            <select id="filterStyle" onchange="filterArtworks()" class="bg-gray-800/50 px-4 py-3 rounded-xl border border-gray-700 focus:outline-none focus:border-purple-500 text-sm text-gray-300">
+                <option value="all">همه سبک‌ها</option>
+                <option value="مدرن">مدرن</option>
+                <option value="رئالیسم">رئالیسم</option>
+                <option value="انتزاعی">انتزاعی</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- وضعیت ادمین -->
+    <div id="adminBadge" class="hidden max-w-6xl mx-auto px-6 mb-4">
+        <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-check-circle animate-pulse text-lg"></i>
+                <span>شما با دسترسی **مدیر سایت** وارد شده‌اید. امکان اضافه کردن و حذف تابلوها فعال است.</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleModal('addArtworkModal')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs hover:bg-emerald-700 transition flex items-center gap-1 cursor-pointer"><i class="fas fa-plus"></i> افزودن تابلو</button>
+                <button onclick="toggleModal('promoteAdminModal')" class="bg-purple-600 text-white px-3 py-1.5 rounded-lg text-xs hover:bg-purple-700 transition flex items-center gap-1 cursor-pointer"><i class="fas fa-user-plus"></i> ارتقا مدیر</button>
+                <button onclick="logoutAdmin()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg text-xs hover:bg-red-600 hover:text-white transition cursor-pointer">خروج</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- گالری تابلوها -->
+    <main id="gallery" class="max-w-6xl mx-auto px-6 py-12">
+        <div id="artworksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- تابلوها به صورت دینامیک توسط جاوااسکریپت اینجا رندر می‌شوند -->
+        </div>
+    </main>
+
+    <!-- بخش تماس و سفارش -->
+    <section id="contact" class="max-w-4xl mx-auto my-20 mx-6 bg-gradient-to-br from-gray-900 to-purple-950/40 p-8 rounded-3xl border border-purple-900/30 text-center relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <i class="fas fa-paint-brush text-4xl text-purple-400 mb-4 animate-bounce"></i>
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-3 text-white">جهت سفارش تابلو با این شماره تماس بگیرید</h2>
+        <a href="tel:09122682119" class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 tracking-wider inline-block my-4 select-all hover:scale-105 transition-transform duration-300">
+            09122682119
+        </a>
+        <p class="text-gray-400 text-xs">پاسخگویی و مشاوره انتخاب ابعاد و سبک متناسب با دکوراسیون شما</p>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="border-t border-gray-800 py-6 text-center text-sm text-gray-500">
+        &copy; ۲۰۲۶ ART.ASHKANI. تمام حقوق هنری محفوظ است.
+    </footer>
+
+    <!-- مودال ۱: ورود مدیر -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 blur-bg hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl w-full max-w-md relative animate__animated animate__zoomIn animate__faster">
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 left-4 text-gray-500 hover:text-white fancy-icon-btn cursor-pointer"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-white"><i class="fas fa-lock text-purple-500"></i> ورود به پنل مدیریت</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-2">ایمیل مدیر</label>
+                    <input type="email" id="loginEmail" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:border-purple-500 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-2">رمز عبور</label>
+                    <input type="password" id="loginPassword" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:border-purple-500 text-white">
+                </div>
+                <button onclick="checkLogin()" class="w-full bg-purple-600 py-3 rounded-xl font-bold text-sm hover:bg-purple-700 transition mt-2 flex justify-center items-center gap-2 fancy-icon-btn cursor-pointer"><i class="fas fa-sign-in-alt"></i> ورود امن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ۲: جزئیات فوق‌العاده کامل تابلو -->
+    <div id="detailsModal" class="fixed inset-0 bg-black/90 blur-bg hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative animate__animated animate__fadeInUp animate__faster">
+            <button onclick="toggleModal('detailsModal')" class="absolute top-4 left-4 bg-black/50 w-8 h-8 rounded-full flex items-center justify-center text-gray-300 hover:text-white z-10 fancy-icon-btn cursor-pointer"><i class="fas fa-times"></i></button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="p-4">
+                    <img id="modalImage" src="" alt="" class="w-full h-[450px] object-cover rounded-xl shadow-2xl border border-gray-800">
+                </div>
+                <div class="p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span id="modalStyle" class="text-xs bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full font-bold"></span>
+                            <span id="modalYear" class="text-xs text-gray-500"></span>
+                        </div>
+                        <h3 id="modalTitle" class="text-3xl font-black mt-4 mb-1 text-white"></h3>
+                        <p class="text-sm text-purple-400 font-medium mb-4 flex items-center gap-1.5"><i class="fas fa-signature text-xs"></i> اثر هنرمند: <span id="modalArtist" class="text-white"></span></p>
+                        <p id="modalDesc" class="text-gray-400 text-sm leading-relaxed mb-6 bg-gray-950 p-4 rounded-xl border border-gray-800/60"></p>
+                    </div>
+                    
+                    <div class="border-t border-gray-800 pt-4 space-y-3">
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="bg-gray-800/40 p-3 rounded-xl border border-gray-800/40"><span class="text-gray-500 block text-xs flex items-center gap-1"><i class="fas fa-ruler-combined text-[10px]"></i> ابعاد تابلو:</span> <strong id="modalDimensions" class="text-gray-200"></strong></div>
+                            <div class="bg-gray-800/40 p-3 rounded-xl border border-gray-800/40"><span class="text-gray-500 block text-xs flex items-center gap-1"><i class="fas fa-weight text-[10px]"></i> وزن تابلو:</span> <strong id="modalWeight" class="text-gray-200"></strong></div>
+                            <div class="bg-gray-800/40 p-3 rounded-xl border border-gray-800/40"><span class="text-gray-500 block text-xs flex items-center gap-1"><i class="fas fa-palette text-[10px]"></i> مدل و تکنیک:</span> <strong id="modalModel" class="text-gray-200"></strong></div>
+                            <div class="bg-gray-800/40 p-3 rounded-xl border border-gray-800/40"><span class="text-gray-500 block text-xs flex items-center gap-1"><i class="fas fa-tag text-[10px]"></i> قیمت اثر:</span> <strong id="modalPrice" class="text-pink-400 font-bold"></strong></div>
+                        </div>
+                        <a href="tel:09122682119" class="block text-center bg-gradient-to-r from-purple-600 to-pink-600 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition mt-4 fancy-icon-btn"><i class="fas fa-phone-alt ml-2"></i> تماس جهت خرید و سفارش این اثر</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ۳: افزودن تابلو جدید (مخصوص مدیران) -->
+    <div id="addArtworkModal" class="fixed inset-0 bg-black/80 blur-bg hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto relative">
+            <button onclick="toggleModal('addArtworkModal')" class="absolute top-4 left-4 text-gray-500 hover:text-white fancy-icon-btn cursor-pointer"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-bold mb-6 text-emerald-400 flex items-center gap-2"><i class="fas fa-plus-circle"></i> افزودن اثر هنری جدید</h3>
+            <form id="addArtForm" onsubmit="addNewArtwork(event)" class="space-y-4 text-sm text-gray-200">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">نام تابلو (عنوان)</label>
+                        <input type="text" id="artTitle" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">نام هنرمند</label>
+                        <input type="text" id="artArtist" placeholder="اشکان" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">ابعاد تابلو</label>
+                        <input type="text" id="artDimensions" placeholder="مثلا ۱۰۰ در ۷۰ سانتی‌متر" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">سبک</label>
+                        <input type="text" id="artStyle" placeholder="مدرن، انتزاعی و..." required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">وزن (کیلوگرم)</label>
+                        <input type="text" id="artWeight" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">مدل / تکنیک ساخت</label>
+                        <input type="text" id="artModel" placeholder="رنگ روغن روی بوم" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">سال ساخت</label>
+                        <input type="number" id="artYear" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">قیمت (تومان / توافقی)</label>
+                        <input type="text" id="artPrice" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">آدرس اینترنتی لینک عکس تابلو</label>
+                    <input type="url" id="artImg" placeholder="https://example.com/image.jpg" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">توضیحات کامل اثر</label>
+                    <textarea id="artDesc" rows="3" required class="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 focus:outline-none focus:border-purple-500 text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 py-3 rounded-xl font-bold text-white hover:bg-emerald-700 transition fancy-icon-btn cursor-pointer"><i class="fas fa-cloud-upload-alt"></i> ثبت و انتشار اثر در گالری</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال ۴: ساخت مدیر جدید -->
+    <div id="promoteAdminModal" class="fixed inset-0 bg-black/80 blur-bg hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl w-full max-w-md relative">
+            <button onclick="toggleModal('promoteAdminModal')" class="absolute top-4 left-4 text-gray-500 hover:text-white fancy-icon-btn cursor-pointer"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-bold mb-4 text-purple-400 flex items-center gap-2"><i class="fas fa-user-plus"></i> ارتقا کاربر به مدیر جدید</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-2">ایمیل فرد مورد نظر</label>
+                    <input type="email" id="newAdminEmail" placeholder="user@gmail.com" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:border-purple-500 text-white">
+                </div>
+                <button onclick="addNewAdmin()" class="w-full bg-purple-600 py-3 rounded-xl font-bold text-sm hover:bg-purple-700 transition fancy-icon-btn cursor-pointer"><i class="fas fa-shield-alt"></i> اعطای دسترسی مدیریت</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- منطق و کدهای جاوا اسکریپت سایت -->
+    <script>
+        // دیتای اولیه سیستم
+        let artworks = [
+            { id: 1, title: 'رقص رنگ‌ها در باد', artist: 'اشکان', dimensions: '۱۰۰ × ۷۰ سانتی‌متر', style: 'انتزاعی', weight: '۳.۵ کیلوگرم', model: 'اکریلیک و ورق طلا روی بوم', year: '۱۴۰۴', price: '۱۲,۰۰۰,۰۰۰ تومان', desc: 'این اثر با الهام از احساس رهایی و حرکت باد در میان درختان پاییزی خلق شده است و از ورق طلای عیار بالا در آن استفاده شده.', img: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80' },
+            { id: 2, title: 'غروب مدرن تهران', artist: 'اشکان', dimensions: '۱۲۰ × ۸۰ سانتی‌متر', style: 'مدرن', weight: '۴ کیلوگرم', model: 'رنگ روغن تکسچر شده', year: '۱۴۰۵', price: '۱۸,۵۰۰,۰۰۰ تومان', desc: 'نمایی ساختار شکنانه و مینیمال از تلاقی سازه‌های مدرن شهری با افق سرخ رنگ غروب پایتخت.', img: 'https://images.unsplash.com/photo-1549887534-1541e9326642?auto=format&fit=crop&w=600&q=80' },
+            { id: 3, title: 'سکوت واقعیت', artist: 'استاد اشکان', dimensions: '۶۰ × ۶۰ سانتی‌متر', style: 'رئالیسم', weight: '۵ کیلوگرم', model: 'رنگ روغن کلاسیک روی پارچه کتان', year: '۱۴۰۳', price: 'توافقی', desc: 'پرداخت دقیق به جزییات نور و سایه در طبیعت بی‌جان. اثری آرامش‌بخش برای فضاهای رسمی و اداری لوکس.', img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        let adminList = ['art.ashkanii@gmail.com'];
+        let isAdminLoggedIn = false;
+
+        function toggleModal(modalId) {
+            document.getElementById(modalId).classList.toggle('hidden');
+        }
+
+        // رندر کارت‌ها در گالری اصلی + دکمه هوشمند حذف تابلوی مخصوص مدیر
+        function renderArtworks(dataToRender = artworks) {
+            const grid = document.getElementById('artworksGrid');
+            grid.innerHTML = '';
+
+            if(dataToRender.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-12"><i class="fas fa-folder-open text-4xl mb-2 block"></i> اثری یافت نشد.</div>`;
+                return;
+            }
+
+            dataToRender.forEach(art => {
+                // اگر ادمین لاگین باشد دکمه حذف ساخته می‌شود
+                const deleteButtonHtml = isAdminLoggedIn 
+                    ? `<button onclick="deleteArtwork(${art.id})" class="absolute top-3 left-3 bg-red-600/90 text-white text-xs px-2.5 py-1.5 rounded-xl blur-bg hover:bg-red-700 transition duration-300 flex items-center gap-1 cursor-pointer shadow-lg z-10"><i class="fas fa-trash-alt"></i> حذف اثر</button>` 
+                    : '';
+
+                grid.innerHTML += `
+                    <div id="card-${art.id}" class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover-glow transition-all duration-300 flex flex-col justify-between relative animate__animated animate__fadeIn">
+                        <div class="relative overflow-hidden group">
+                            ${deleteButtonHtml}
+                            <img src="${art.img}" alt="${art.title}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-black/60 text-purple-400 text-xs px-2.5 py-1 rounded-full blur-bg font-bold">${art.style}</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-1 text-white">${art.title}</h4>
+                            <p class="text-xs text-gray-500 mb-3">هنرمند: ${art.artist}</p>
+                            <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                                <span class="text-pink-400 font-bold text-sm">${art.price}</span>
+                                <button onclick="openDetails(${art.id})" class="fancy-icon-btn text-xs bg-gray-800 hover:bg-purple-600 hover:text-white text-gray-300 px-4 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                                     <span>مشاهده جزییات کامل</span> <i class="fas fa-eye text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // تابع حذف تابلو توسط مدیر
+        function deleteArtwork(id) {
+            if (!isAdminLoggedIn) return;
+            
+            const art = artworks.find(item => item.id === id);
+            const confirmDelete = confirm(`جناب اشکان، آیا از حذف تابلوی "${art.title}" مطمئن هستید؟`);
+            
+            if (confirmDelete) {
+                // حذف از آرایه اصلی دیتابیس شبیه‌سازی‌شده
+                artworks = artworks.filter(item => item.id !== id);
+                
+                // افکت انیمیشن خروج کارت قبل از رندر مجدد
+                const card = document.getElementById(`card-${id}`);
+                card.classList.add('animate__animated', 'animate__fadeOutDown');
+                
+                setTimeout(() => {
+                    renderArtworks();
+                }, 500);
+            }
+        }
+
+        // بررسی مشخصات ورود ادمین
+        function checkLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPassword').value;
+
+            if (adminList.includes(email) && pass === 'hvjha;hkd') {
+                isAdminLoggedIn = true;
+                toggleModal('loginModal');
+                document.getElementById('adminBadge').classList.remove('hidden');
+                alert('خوش آمدید جناب اشکان. دسترسی مدیریت و قابلیت حذف/اضافه فعال شد.');
+                renderArtworks(); // رندر دوباره برای ظاهر شدن دکمه‌های حذف
+            } else {
+                alert('ایمیل یا رمز عبور اشتباه است!');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminBadge').classList.add('hidden');
+            alert('از پنل مدیریت خارج شدید.');
+            renderArtworks(); // رندر دوباره برای پنهان شدن دکمه‌های حذف
+        }
+
+        function addNewAdmin() {
+            const newEmail = document.getElementById('newAdminEmail').value;
+            if(newEmail) {
+                adminList.push(newEmail);
+                alert(`کاربر با ایمیل ${newEmail} با موفقیت به لیست مدیران اضافه شد.`);
+                toggleModal('promoteAdminModal');
+                document.getElementById('newAdminEmail').value = '';
+            }
+        }
+
+        // باز کردن پاپ‌آپ جزییات اثر
+        function openDetails(id) {
+            const art = artworks.find(item => item.id === id);
+            if (!art) return;
+
+            document.getElementById('modalImage').src = art.img;
+            document.getElementById('modalTitle').innerText = art.title;
+            document.getElementById('modalArtist').innerText = art.artist;
+            document.getElementById('modalDimensions').innerText = art.dimensions;
+            document.getElementById('modalStyle').innerText = art.style;
+            document.getElementById('modalDesc').innerText = art.desc;
+            document.getElementById('modalWeight').innerText = art.weight;
+            document.getElementById('modalModel').innerText = art.model;
+            document.getElementById('modalYear').innerText = 'سال ساخت: ' + art.year;
+            document.getElementById('modalPrice').innerText = art.price;
+
+            toggleModal('detailsModal');
+        }
+
+        // افزودن محصول جدید توسط مدیر
+        function addNewArtwork(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return alert('خطا: شما دسترسی مدیریت ندارید.');
+
+            const newArt = {
+                id: Date.now(), // تولید شناسه یکتا
+                title: document.getElementById('artTitle').value,
+                artist: document.getElementById('artArtist').value,
+                dimensions: document.getElementById('artDimensions').value,
+                style: document.getElementById('artStyle').value,
+                weight: document.getElementById('artWeight').value + ' کیلوگرم',
+                model: document.getElementById('artModel').value,
+                year: document.getElementById('artYear').value,
+                price: document.getElementById('artPrice').value,
+                desc: document.getElementById('artDesc').value,
+                img: document.getElementById('artImg').value
+            };
+
+            artworks.unshift(newArt); 
+            renderArtworks();
+            toggleModal('addArtworkModal');
+            document.getElementById('addArtForm').reset();
+            alert('تابلو جدید با جزئیات کامل به گالری شما اضافه شد.');
+        }
+
+        // فیلتر و جستجوی همزمان
+        function filterArtworks() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const selectedStyle = document.getElementById('filterStyle').value;
+
+            const filtered = artworks.filter(art => {
+                const matchesSearch = art.title.toLowerCase().includes(searchText) || art.style.toLowerCase().includes(searchText) || art.artist.toLowerCase().includes(searchText);
+                const matchesStyle = selectedStyle === 'all' || art.style === selectedStyle;
+                return matchesSearch && matchesStyle;
+            });
+
+            renderArtworks(filtered);
+        }
+
+        // لود اولیه گالری آثار
+        renderArtworks();
+    </script>
+</body>
+</html>
+index.html
+style.css
+script.js
+images/
